@@ -1,51 +1,34 @@
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#091426">
-  <meta name="description" content="RZT Portal؛ انتقال فایل بین دستگاه‌ها در شبکه محلی.">
-  <title>RZT Portal | انتقال فایل، ساده و مستقیم</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#10172d">
+  <meta name="description" content="RZT Portal - انتقال فایل در شبکه محلی، سریع، ساده و امن.">
+  <title>RZT Portal | انتقال فایل</title>
 
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #081426;
-      --bg-secondary: #0e1e35;
-      --surface: rgba(20, 42, 70, .76);
-      --surface-hover: rgba(36, 64, 101, .9);
-      --glass: rgba(130, 170, 220, .09);
-      --text: #edf5ff;
-      --muted: #a7bad2;
-      --line: rgba(175, 205, 240, .15);
-      --blue: #438cf0;
-      --blue-light: #9bcaff;
-      --green: #64d6a8;
-      --yellow: #f3c878;
-      --shadow: 0 18px 55px rgba(0,0,0,.24);
-      --container: 1160px;
+      --bg: #0b1122;
+      --surface: rgba(255,255,255,.055);
+      --surface2: rgba(255,255,255,.085);
+      --border: rgba(255,255,255,.11);
+      --text: #f3f6ff;
+      --muted: #9daac5;
+      --accent: #568cff;
+      --accent2: #8067ff;
+      --shadow: 0 25px 80px rgba(0,0,0,.24);
     }
 
-    [data-theme="light"] {
-      color-scheme: light;
-      --bg: #f1f6fd;
-      --bg-secondary: #e4edf9;
-      --surface: rgba(255,255,255,.88);
-      --surface-hover: #fff;
-      --glass: rgba(255,255,255,.7);
-      --text: #162a45;
-      --muted: #61758e;
-      --line: rgba(55,85,125,.15);
-      --blue: #286fce;
-      --blue-light: #286fce;
-      --green: #087c57;
-      --yellow: #946400;
-      --shadow: 0 16px 42px rgba(36,67,108,.10);
+    body.light {
+      --bg: #eef3fc;
+      --surface: rgba(255,255,255,.66);
+      --surface2: rgba(255,255,255,.9);
+      --border: rgba(30,50,90,.12);
+      --text: #17213a;
+      --muted: #66738e;
+      --shadow: 0 25px 70px rgba(30,50,90,.1);
     }
 
     * {
@@ -54,1957 +37,816 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-      overflow-x: hidden;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      min-width: 320px;
-      overflow-x: hidden;
+      font-family: Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(ellipse at 85% 5%, rgba(45,115,210,.17), transparent 36%),
-        radial-gradient(ellipse at 10% 45%, rgba(20,130,160,.10), transparent 35%),
-        linear-gradient(145deg, var(--bg), var(--bg-secondary));
-      background-attachment: fixed;
+        radial-gradient(ellipse at 10% 10%, rgba(43,112,220,.2), transparent 38%),
+        radial-gradient(ellipse at 90% 25%, rgba(111,65,210,.17), transparent 35%),
+        var(--bg);
       color: var(--text);
-      font-family: "Vazirmatn", sans-serif;
-      line-height: 1.9;
-      transition: background .25s, color .25s;
+      line-height: 1.8;
+      min-height: 100vh;
+      transition: background .3s, color .3s;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
 
     .container {
-      width: min(var(--container), calc(100% - 44px));
-      margin-inline: auto;
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
     }
 
     .glass {
       background: var(--surface);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       box-shadow: var(--shadow);
+      border-radius: 24px;
     }
 
-    .section {
-      padding-top: 100px;
-    }
+    /* Header */
 
-    .muted {
-      color: var(--muted);
-    }
-
-    /* HEADER */
-
-    .header {
-      height: 74px;
+    header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding-inline: max(22px, calc((100vw - var(--container))/2));
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      direction: ltr;
-      white-space: nowrap;
-      font-size: 19px;
-      font-weight: 800;
+      gap: 11px;
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: -.5px;
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: linear-gradient(145deg, var(--glass), rgba(90,150,240,.2));
-      border: 1px solid var(--line);
-      font-size: 22px;
-    }
-
-    .brand-name span {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav a {
-      transition: color .2s;
-    }
-
-    .nav a:hover {
-      color: var(--blue-light);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .icon-button,
-    .menu-button {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
       border-radius: 13px;
-      border: 1px solid var(--line);
-      background: var(--glass);
-      color: var(--text);
-      font-size: 17px;
-      transition: .2s;
-    }
-
-    .icon-button:hover,
-    .menu-button:hover {
-      border-color: var(--blue);
-      color: var(--blue-light);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .github-button svg,
-    .profile-github svg {
-      width: 21px;
-      height: 21px;
-      fill: currentColor;
-    }
-
-    .menu-button {
-      display: none;
-    }
-
-    /* BUTTONS */
-
-    .button {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 0 22px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .button:hover {
-      transform: translateY(-3px);
-    }
-
-    .button-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: white;
-      background: linear-gradient(135deg, #438ff5, #2464c5);
-      box-shadow: 0 10px 28px rgba(40,110,220,.25);
+      font-size: 19px;
+      box-shadow: 0 7px 25px rgba(86,140,255,.25);
     }
 
-    .button-secondary {
-      background: var(--glass);
-      border-color: var(--line);
-      color: var(--text);
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 610px;
-      display: grid;
-      grid-template-columns: 1fr .9fr;
+    .nav-links {
+      display: flex;
       align-items: center;
-      gap: 50px;
-      padding-top: 60px;
-      padding-bottom: 60px;
+      gap: 27px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .eyebrow {
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 9px;
-      color: var(--blue-light);
-      font-size: 12px;
-      font-weight: 700;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 5px rgba(100,214,168,.12);
+    .icon-btn, .menu-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: .2s;
     }
 
-    .badge {
-      direction: ltr;
-      padding: 3px 10px;
+    .icon-btn:hover, .menu-btn:hover {
+      background: var(--surface2);
+      transform: translateY(-2px);
+    }
+
+    .github-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 15px;
+      border-radius: 13px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .github-btn:hover { border-color: var(--accent); }
+
+    .github-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .menu-btn { display: none; }
+
+    /* Hero */
+
+    .hero {
+      padding: 100px 0 65px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid rgba(86,140,255,.25);
+      background: rgba(86,140,255,.09);
+      color: #82aaff;
       border-radius: 30px;
-      color: var(--yellow);
-      background: rgba(243,200,120,.12);
-      border: 1px solid rgba(243,200,120,.22);
-      font-size: 10px;
-      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 25px;
     }
 
     .hero h1 {
-      margin: 20px 0;
-      font-size: clamp(36px, 5vw, 61px);
-      line-height: 1.45;
-      font-weight: 800;
-      letter-spacing: -1px;
+      font-size: clamp(35px, 6vw, 65px);
+      line-height: 1.35;
+      letter-spacing: -2px;
+      margin-bottom: 19px;
     }
 
     .gradient-text {
-      background: linear-gradient(90deg, #a4d5ff, #5b9fff, #b3baff);
-      color: transparent;
-      background-clip: text;
+      background: linear-gradient(100deg, #72a8ff, #a18aff);
       -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    [data-theme="light"] .gradient-text {
-      background-image: linear-gradient(90deg, #286fce, #3989e9, #6578db);
-    }
-
-    .hero-description {
-      max-width: 570px;
+    .hero p {
+      max-width: 650px;
+      margin: auto;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 2.3;
+      font-size: 16px;
     }
 
     .hero-buttons {
       display: flex;
+      justify-content: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
+      margin-top: 32px;
     }
 
-    .hero-meta {
-      display: flex;
+    .btn {
+      display: inline-flex;
+      justify-content: center;
       align-items: center;
-      gap: 13px;
-      margin-top: 25px;
-      color: var(--muted);
-      font-size: 10px;
-      direction: ltr;
-    }
-
-    .hero-meta i {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-
-    /* PREVIEW */
-
-    .preview {
-      position: relative;
-      padding: 16px;
-      border-radius: 25px;
-      transform: rotate(-1deg);
-    }
-
-    .preview::before {
-      content: "";
-      position: absolute;
-      inset: -35px;
-      z-index: -1;
-      background: radial-gradient(ellipse, rgba(55,130,230,.22), transparent 70%);
-    }
-
-    .app-window {
-      overflow: hidden;
-      border-radius: 17px;
-      background: #101e32;
-      border: 1px solid rgba(180,210,255,.2);
-      direction: ltr;
-      box-shadow: 0 25px 65px rgba(0,0,0,.3);
-    }
-
-    .window-bar {
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 15px;
-      background: #172941;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-      color: #dceaff;
-      font-size: 11px;
-    }
-
-    .window-dots {
-      display: flex;
-      gap: 5px;
-    }
-
-    .window-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #67809e;
-    }
-
-    .app-content {
-      min-height: 300px;
-      display: grid;
-      grid-template-columns: 78px 1fr;
-    }
-
-    .app-sidebar {
-      padding: 17px 9px;
-      background: #14263e;
-      border-right: 1px solid rgba(255,255,255,.07);
-    }
-
-    .app-logo {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 25px;
-      border-radius: 12px;
-      background: #254a78;
-      font-size: 20px;
-    }
-
-    .sidebar-item {
-      height: 34px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 9px;
-      border-radius: 10px;
-      color: #a7bdd8;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 14px;
       font-size: 14px;
+      font-weight: bold;
+      transition: .2s;
     }
 
-    .sidebar-item.active {
-      background: #28578e;
+    .btn-primary {
+      background: linear-gradient(110deg, #438cff, #7167f5);
       color: white;
+      box-shadow: 0 9px 28px rgba(76,125,255,.22);
     }
 
-    .app-main {
-      padding: 20px;
-      color: #eaf3ff;
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
     }
 
-    .app-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      font-size: 13px;
-      font-weight: 700;
+    .btn:hover { transform: translateY(-3px); }
+
+    /* Screenshot */
+
+    .preview-section {
+      padding: 15px 0 90px;
     }
 
-    .app-status {
-      padding: 4px 9px;
-      border-radius: 20px;
-      color: #7ee0b6;
-      background: rgba(70,200,150,.12);
-      font-size: 9px;
-    }
-
-    .app-card {
-      padding: 13px;
-      margin-bottom: 11px;
-      border-radius: 12px;
-      background: #1b304a;
-      border: 1px solid rgba(255,255,255,.07);
-    }
-
-    .app-device {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .device-icon {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: #28496d;
-      font-size: 17px;
-    }
-
-    .device-info strong,
-    .device-info small {
-      display: block;
-    }
-
-    .device-info strong {
-      font-size: 11px;
-    }
-
-    .device-info small {
-      margin-top: 3px;
-      color: #9eb4d0;
-      font-size: 9px;
-    }
-
-    .app-transfer {
-      margin-top: 15px;
-      padding: 13px;
-      border-radius: 12px;
-      background: #1b304a;
-    }
-
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      color: #dceaff;
-      font-size: 10px;
-      margin-bottom: 10px;
-    }
-
-    .progress-track {
-      height: 7px;
+    .preview-frame {
+      padding: 12px;
       overflow: hidden;
-      border-radius: 20px;
-      background: #30455f;
+      position: relative;
     }
 
-    .progress-fill {
-      width: 72%;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #3989f0, #8cc8ff);
+    .preview-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      border: 1px solid var(--border);
     }
 
     .preview-caption {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
+      text-align: center;
       color: var(--muted);
-      font-size: 10px;
-    }
-
-    /* QUICK FEATURES */
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-    }
-
-    .quick-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 17px;
-      border-radius: 17px;
-    }
-
-    .quick-icon {
-      width: 42px;
-      height: 42px;
-      flex: none;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      color: var(--blue-light);
-      font-size: 18px;
-    }
-
-    .quick-item strong,
-    .quick-item small {
-      display: block;
-    }
-
-    .quick-item strong {
       font-size: 12px;
+      margin-top: 13px;
     }
 
-    .quick-item small {
-      color: var(--muted);
-      font-size: 10px;
-    }
+    /* General sections */
 
-    /* SECTION HEADINGS */
+    section.content-section { padding: 65px 0; }
 
     .section-heading {
-      max-width: 690px;
-      margin: 0 auto 38px;
       text-align: center;
-    }
-
-    .section-heading .eyebrow {
-      justify-content: center;
+      margin-bottom: 38px;
     }
 
     .section-heading h2 {
-      margin: 10px 0;
-      font-size: clamp(25px, 3vw, 38px);
-      line-height: 1.6;
+      font-size: clamp(25px, 4vw, 36px);
+      margin-bottom: 10px;
     }
 
     .section-heading p {
       color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* FEATURES */
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .feature-card {
-      min-height: 180px;
-      padding: 24px;
-      border-radius: 20px;
-      transition: transform .2s, border-color .2s;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(100,160,240,.4);
-    }
-
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 15px;
-      border-radius: 13px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      color: var(--blue-light);
-      font-size: 19px;
-    }
-
-    .feature-card h3 {
-      margin-bottom: 7px;
       font-size: 14px;
     }
 
-    .feature-card p {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 2.2;
-    }
-
-    /* SHOWCASE */
-
-    .showcase {
-      margin-top: 100px;
-      padding: 55px 0;
-      background: linear-gradient(110deg, rgba(25,75,140,.42), rgba(18,43,78,.25));
-      border-block: 1px solid var(--line);
-    }
-
-    [data-theme="light"] .showcase {
-      background: linear-gradient(110deg, rgba(75,135,210,.12), rgba(120,165,220,.08));
-    }
-
-    .showcase-content {
+    .features {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-      align-items: center;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
     }
 
-    .showcase h2 {
-      margin: 12px 0;
-      font-size: 31px;
-      line-height: 1.6;
+    .feature {
+      padding: 27px;
+      transition: .25s;
     }
 
-    .showcase p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2.3;
+    .feature:hover {
+      transform: translateY(-5px);
+      border-color: rgba(86,140,255,.35);
     }
 
-    .showcase-art {
-      min-height: 230px;
+    .feature-icon {
+      width: 48px;
+      height: 48px;
       display: grid;
       place-items: center;
-      padding: 25px;
-      border-radius: 23px;
-      background:
-        radial-gradient(circle at center, rgba(70,140,230,.23), transparent 65%),
-        var(--glass);
-      border: 1px solid var(--line);
-    }
-
-    .showcase-art span {
-      font-size: 95px;
-      filter: drop-shadow(0 15px 25px rgba(0,0,0,.25));
-    }
-
-    /* DOWNLOAD */
-
-    .download-card {
-      display: grid;
-      grid-template-columns: 1fr 140px;
-      align-items: center;
-      gap: 25px;
-      padding: 32px;
-      border-radius: 25px;
-    }
-
-    .download-card h2 {
-      margin: 10px 0;
-      font-size: 26px;
-    }
-
-    .download-card p {
-      max-width: 700px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2.2;
-    }
-
-    .download-art {
-      width: 125px;
-      height: 125px;
-      display: grid;
-      place-items: center;
-      justify-self: center;
-      border-radius: 32px;
-      background: linear-gradient(145deg, rgba(90,155,240,.24), var(--glass));
-      border: 1px solid var(--line);
-      font-size: 58px;
-    }
-
-    .facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin: 17px 0;
-    }
-
-    .facts span {
-      padding: 5px 12px;
-      border-radius: 30px;
-      border: 1px solid var(--line);
-      background: var(--glass);
-      color: var(--muted);
-      font-size: 10px;
-      direction: ltr;
-    }
-
-    .download-disabled {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 16px;
-      border-radius: 13px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-      cursor: not-allowed;
-    }
-
-    .notice {
-      margin-top: 14px;
-      padding: 16px 19px;
       border-radius: 15px;
+      background: rgba(86,140,255,.12);
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .feature h3 {
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+
+    .feature p {
       color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Download */
+
+    .download-area {
+      padding: 38px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .download-area::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(86,140,255,.1);
+      filter: blur(90px);
+      border-radius: 50%;
+      top: -150px;
+      left: -100px;
+      pointer-events: none;
+    }
+
+    .download-title {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .download-title h2 {
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .download-title p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      position: relative;
+    }
+
+    .platform {
+      min-height: 190px;
+      padding: 25px 15px;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: var(--surface);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: .2s;
+    }
+
+    .platform:hover {
+      background: var(--surface2);
+      transform: translateY(-4px);
+    }
+
+    .platform-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: rgba(86,140,255,.12);
+      margin-bottom: 13px;
+      font-size: 25px;
+    }
+
+    .platform h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .coming-soon {
+      color: #f2b75e;
+      background: rgba(242,183,94,.1);
+      border: 1px solid rgba(242,183,94,.18);
+      border-radius: 30px;
+      padding: 4px 13px;
       font-size: 11px;
     }
 
-    .notice strong {
-      color: var(--yellow);
+    .download-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      margin-top: 23px;
     }
 
-    /* INSTALLATION */
+    /* Steps */
 
-    .steps-grid {
+    .steps {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
     }
 
-    .step-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 15px;
-      padding: 21px;
-      border-radius: 18px;
+    .step {
+      padding: 25px;
+      position: relative;
     }
 
     .step-number {
-      width: 42px;
-      height: 42px;
-      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      border-radius: 13px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      color: var(--blue-light);
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--muted);
       font-size: 13px;
-      font-weight: 800;
-      direction: ltr;
-    }
-
-    .step-card h3 {
-      margin-bottom: 5px;
-      font-size: 13px;
-    }
-
-    .step-card p {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 2.2;
-    }
-
-    /* TECHNOLOGY */
-
-    .tech-intro {
-      max-width: 780px;
-      margin: 0 auto 25px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 2.2;
-    }
-
-    .tech-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 13px;
-    }
-
-    .tech-card {
-      padding: 18px;
-      border-radius: 16px;
-    }
-
-    .tech-card strong {
-      display: block;
-      font-size: 12px;
-      direction: ltr;
-    }
-
-    .tech-card small {
-      display: block;
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 10px;
     }
 
     /* FAQ */
 
     .faq-list {
-      max-width: 850px;
+      max-width: 780px;
+      margin: auto;
       display: grid;
-      gap: 10px;
-      margin-inline: auto;
+      gap: 12px;
     }
 
-    .faq-item {
-      padding: 0 19px;
-      border-radius: 15px;
+    details {
+      padding: 19px 22px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
     }
 
-    .faq-item summary {
-      position: relative;
-      padding: 16px 0;
+    summary {
       cursor: pointer;
-      list-style: none;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: bold;
     }
 
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary::after {
-      content: "+";
-      position: absolute;
-      left: 0;
-      color: var(--blue-light);
-      font-size: 17px;
-    }
-
-    .faq-item[open] summary::after {
-      content: "−";
-    }
-
-    .faq-item p {
-      padding-bottom: 15px;
+    details p {
       color: var(--muted);
-      font-size: 11px;
-      line-height: 2.2;
+      font-size: 13px;
+      padding-top: 14px;
     }
 
-    /* TEAM */
+    /* Team and footer */
 
     .team-card {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 25px;
-      padding: 29px;
-      border-radius: 23px;
-    }
-
-    .team-card h2 {
-      margin: 10px 0;
-      font-size: 23px;
-    }
-
-    .team-card p {
-      margin-bottom: 15px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .team-members {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .member {
-      padding: 9px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--glass);
-      direction: ltr;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .member-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .profile-github {
-      width: 34px;
-      height: 34px;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--glass);
-      color: var(--text);
-      transition: .2s;
-    }
-
-    .profile-github:hover {
-      color: var(--blue-light);
-      border-color: var(--blue);
-      transform: translateY(-2px);
-    }
-
-    .profile-github svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .team-potato {
-      font-size: 65px;
-      filter: drop-shadow(0 10px 18px rgba(0,0,0,.25));
-    }
-
-    .motto {
-      margin-top: 17px;
-      padding: 13px 17px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: var(--glass);
-      color: var(--blue-light);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* FOOTER */
-
-    .footer {
-      margin-top: 90px;
-      padding: 25px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .footer-content {
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
+      gap: 20px;
     }
 
-    .footer-brand {
-      direction: ltr;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
+    .team-card h3 { font-size: 18px; }
+    .team-card p { color: var(--muted); font-size: 13px; }
+
+    .team-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      font-size: 13px;
     }
 
-    /* TABLET */
-
-    @media (max-width: 950px) {
-      .nav {
-        gap: 12px;
-      }
-
-      .hero {
-        gap: 25px;
-      }
-
-      .quick-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .team-link svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
     }
 
-    /* MOBILE */
+    footer {
+      margin-top: 70px;
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
 
-    @media (max-width: 720px) {
-      html {
-        scroll-padding-top: 75px;
-      }
+    footer strong { color: var(--text); }
 
-      .container {
-        width: calc(100% - 32px);
-      }
+    /* Responsive */
 
-      .header {
-        height: 66px;
-        padding-inline: 12px;
-        gap: 8px;
-      }
-
-      .brand {
-        font-size: 16px;
-        gap: 7px;
-      }
-
-      .brand-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 11px;
-        font-size: 19px;
-      }
-
-      .header-actions {
-        gap: 5px;
-      }
-
-      .icon-button,
-      .menu-button {
-        width: 39px;
-        height: 39px;
-        border-radius: 11px;
-      }
-
-      .menu-button {
-        display: grid;
-      }
-
-      .nav {
+    @media (max-width: 800px) {
+      .nav-links {
         display: none;
         position: absolute;
-        top: 73px;
-        right: 12px;
-        left: 12px;
-        padding: 12px;
+        top: 76px;
+        right: 20px;
+        left: 20px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--bg);
         flex-direction: column;
         align-items: stretch;
-        gap: 3px;
-        border-radius: 17px;
-        background: var(--bg-secondary);
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow);
+        gap: 15px;
       }
 
-      .nav.open {
-        display: flex;
-      }
-
-      .nav a {
-        display: block;
-        padding: 11px 13px;
-        border-radius: 10px;
-      }
-
-      .nav a:hover {
-        background: var(--glass);
-      }
-
-      .hero {
-        min-height: unset;
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding-top: 42px;
-        padding-bottom: 40px;
-      }
-
-      .hero h1 {
-        font-size: clamp(32px, 8vw, 43px);
-      }
-
-      .hero-description {
-        font-size: 13px;
-      }
-
-      .hero-buttons {
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      .hero-buttons .button {
-        width: 100%;
-      }
-
-      .preview {
-        max-width: 520px;
-        width: 100%;
-        margin-inline: auto;
-        padding: 10px;
-        transform: none;
-      }
-
-      .app-content {
-        min-height: 245px;
-        grid-template-columns: 62px 1fr;
-      }
-
-      .app-main {
-        padding: 14px;
-      }
-
-      .section {
-        padding-top: 65px;
-      }
-
-      .quick-grid {
-        gap: 9px;
-      }
-
-      .quick-item {
-        padding: 12px 10px;
-        gap: 9px;
-      }
-
-      .quick-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 15px;
-      }
-
-      .features-grid,
-      .steps-grid,
-      .tech-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-card {
-        min-height: unset;
-        padding: 21px;
-      }
-
-      .showcase {
-        margin-top: 65px;
-        padding: 38px 0;
-      }
-
-      .showcase-content {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      .showcase h2 {
-        font-size: 26px;
-      }
-
-      .showcase-art {
-        min-height: 180px;
-      }
-
-      .download-card {
-        grid-template-columns: 1fr;
-        padding: 23px 19px;
-      }
-
-      .download-art {
-        width: 90px;
-        height: 90px;
-        justify-self: start;
-        font-size: 42px;
-      }
-
-      .download-card h2 {
-        font-size: 22px;
-      }
-
-      .team-card {
-        grid-template-columns: 1fr;
-        padding: 22px;
-      }
-
-      .team-potato {
-        display: none;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: grid; }
+      .github-btn span { display: none; }
+      .github-btn { width: 42px; padding: 0; }
+      .features, .steps { grid-template-columns: repeat(2, 1fr); }
+      .platforms { grid-template-columns: 1fr; }
+      .platform { min-height: 150px; }
+      .hero { padding-top: 75px; }
     }
 
-    @media (max-width: 430px) {
-      .container {
-        width: calc(100% - 28px);
-      }
-
-      .brand-name {
-        font-size: 15px;
-      }
-
-      .header-actions {
-        gap: 4px;
-      }
-
-      .icon-button,
-      .menu-button {
-        width: 36px;
-        height: 36px;
-      }
-
-      .hero h1 {
-        font-size: 31px;
-      }
-
-      .hero-description {
-        font-size: 12px;
-      }
-
-      .quick-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .quick-item {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .section-heading h2 {
-        font-size: 25px;
-      }
-
-      .app-content {
-        grid-template-columns: 51px 1fr;
-      }
-
-      .app-sidebar {
-        padding-inline: 5px;
-      }
-
-      .app-main {
-        padding: 10px;
-      }
-
-      .app-card {
-        padding: 9px;
-      }
-
-      .preview {
-        padding: 8px;
-      }
-
-      .team-members {
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 350px) {
-      .header {
-        padding-inline: 8px;
-      }
-
-      .brand {
-        font-size: 14px;
-      }
-
-      .header-actions {
-        gap: 3px;
-      }
-
-      .icon-button,
-      .menu-button {
-        width: 33px;
-        height: 33px;
-      }
-
-      .hero h1 {
-        font-size: 28px;
-      }
-    }
-
-    /* ACCESSIBILITY */
-
-    button:focus-visible,
-    a:focus-visible,
-    summary:focus-visible {
-      outline: 2px solid var(--blue-light);
-      outline-offset: 4px;
-    }
-
-    @media (hover: none) {
-      .button:hover,
-      .feature-card:hover,
-      .icon-button:hover {
-        transform: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .brand { font-size: 18px; }
+      .hero h1 { letter-spacing: -1px; }
+      .hero p { font-size: 14px; }
+      .features, .steps { grid-template-columns: 1fr; }
+      .feature, .step { padding: 22px; }
+      .download-area { padding: 23px 15px; }
+      .team-card { flex-direction: column; align-items: flex-start; }
+      .preview-frame { padding: 6px; }
+      section.content-section { padding: 45px 0; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
+<header>
+  <div class="container nav">
 
-    <a class="brand" href="#home" aria-label="RZT Portal">
-      <span class="brand-icon">🥔</span>
-      <span class="brand-name">RZT <span>Portal</span></span>
+    <a class="brand" href="#">
+      <span class="brand-icon">R</span>
+      <span>RZT <span class="gradient-text">Portal</span></span>
     </a>
 
-    <nav class="nav" id="navigation">
+    <nav class="nav-links" id="navLinks">
       <a href="#features">امکانات</a>
-      <a href="#showcase">محیط برنامه</a>
-      <a href="#download">دانلود</a>
+      <a href="#preview">نمای برنامه</a>
+      <a href="#download">دریافت</a>
       <a href="#guide">راهنمای نصب</a>
-      <a href="#technology">فناوری‌ها</a>
-      <a href="#faq">سؤالات</a>
-      <a href="#team">تیم</a>
+      <a href="#about">درباره ما</a>
     </nav>
 
-    <div class="header-actions">
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته">☀</button>
 
-      <button class="icon-button" id="themeButton" aria-label="تغییر پوسته" title="تغییر پوسته">
-        ☀️
-      </button>
-
-      <button class="icon-button" id="languageButton" aria-label="تغییر زبان" title="Language">
-        EN
-      </button>
-
-      <!-- PROJECT GITHUB -->
-      <a
-        class="icon-button github-button"
-        href="https://github.com/abolfazl454433-source/rzt-portal"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="مشاهده پروژه در گیت‌هاب"
-        title="RZT Portal GitHub"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.28-2.6 5.23-5.08 5.5.4.35.75 1.03.75 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/>
-        </svg>
+      <a class="github-btn" href="https://github.com/abolfazl454433-source/rzt-portal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.63.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        <span>GitHub</span>
       </a>
 
-      <button
-        class="menu-button"
-        id="menuButton"
-        aria-label="باز کردن منو"
-        aria-expanded="false"
-        aria-controls="navigation"
-      >
-        ☰
-      </button>
-
+      <button class="menu-btn" id="menuBtn" aria-label="منو">☰</button>
     </div>
-  </header>
 
-  <main>
+  </div>
+</header>
 
-    <!-- HERO -->
-    <section class="hero container" id="home">
+<main>
 
-      <div class="hero-text">
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">✦ انتقال فایل در شبکه محلی</div>
 
-        <div class="eyebrow">
-          <span class="status-dot"></span>
-          نسخه آزمایشی 0.4
-          <span class="badge">BETA</span>
-        </div>
+      <h1>
+        انتقال فایل،
+        <span class="gradient-text">بدون دردسر</span>
+      </h1>
 
-        <h1>
-          فایل‌هات رو
-          <br>
-          <span class="gradient-text">مستقیم جابه‌جا کن.</span>
-        </h1>
-
-        <p class="hero-description">
-          RZT Portal ابزاری برای انتقال فایل بین دستگاه‌های متصل به یک
-          شبکه محلی است. دستگاه‌ها را در شبکه پیدا کن، درخواست انتقال را
-          بررسی کن و فایل‌هایت را با کنترل بیشتر جابه‌جا کن.
-          تمرکز این پروژه روی تجربه‌ای ساده، ارتباط مستقیم در شبکه
-          و شفافیت در فرایند انتقال است.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#download" class="button button-primary">
-            ↓ دریافت RZT Portal 0.4
-          </a>
-
-          <a href="#showcase" class="button button-secondary">
-            مشاهده محیط برنامه
-          </a>
-        </div>
-
-        <div class="hero-meta">
-          <span>WINDOWS</span>
-          <i></i>
-          <span>V0.4.0</span>
-          <i></i>
-          <span>BETA</span>
-        </div>
-
-      </div>
-
-      <!-- DESIGN PREVIEW -->
-      <div class="preview glass">
-
-        <div class="app-window">
-
-          <div class="window-bar">
-            <div class="window-dots">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-
-            <span>RZT Portal</span>
-          </div>
-
-          <div class="app-content">
-
-            <aside class="app-sidebar">
-              <div class="app-logo">🥔</div>
-              <div class="sidebar-item active">⌂</div>
-              <div class="sidebar-item">⇄</div>
-              <div class="sidebar-item">▤</div>
-              <div class="sidebar-item">⚙</div>
-            </aside>
-
-            <div class="app-main">
-
-              <div class="app-heading">
-                <span>Dashboard</span>
-                <span class="app-status">● Connected</span>
-              </div>
-
-              <div class="app-card">
-                <div class="app-device">
-                  <div class="device-icon">💻</div>
-                  <div class="device-info">
-                    <strong>My Computer</strong>
-                    <small>Current device</small>
-                  </div>
-                </div>
-              </div>
-
-              <div class="app-card">
-                <div class="app-device">
-                  <div class="device-icon">📱</div>
-                  <div class="device-info">
-                    <strong>Nearby Device</strong>
-                    <small>Local network</small>
-                  </div>
-                </div>
-              </div>
-
-              <div class="app-transfer">
-                <div class="progress-info">
-                  <span>File transfer</span>
-                  <span>72%</span>
-                </div>
-
-                <div class="progress-track">
-                  <div class="progress-fill"></div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-        <div class="preview-caption">
-          <span>RZT PORTAL INTERFACE</span>
-          <span>DESIGN PREVIEW</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- QUICK FEATURES -->
-    <section class="container">
-      <div class="quick-grid">
-
-        <div class="quick-item glass">
-          <div class="quick-icon">⇄</div>
-          <div>
-            <strong>انتقال مستقیم</strong>
-            <small>در شبکه محلی</small>
-          </div>
-        </div>
-
-        <div class="quick-item glass">
-          <div class="quick-icon">⌕</div>
-          <div>
-            <strong>شناسایی دستگاه</strong>
-            <small>در شبکه محلی</small>
-          </div>
-        </div>
-
-        <div class="quick-item glass">
-          <div class="quick-icon">◈</div>
-          <div>
-            <strong>کنترل انتقال</strong>
-            <small>با تأیید کاربر</small>
-          </div>
-        </div>
-
-        <div class="quick-item glass">
-          <div class="quick-icon">▣</div>
-          <div>
-            <strong>رابط دسکتاپ</strong>
-            <small>ویندوز</small>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="container section" id="features">
-
-      <div class="section-heading">
-        <div class="eyebrow">امکانات برنامه</div>
-        <h2>انتقال فایل، بدون دردسر اضافه</h2>
-        <p>
-          قابلیت‌هایی برای ساده‌تر کردن ارتباط و انتقال فایل میان دستگاه‌ها.
-        </p>
-      </div>
-
-      <div class="features-grid">
-
-        <article class="feature-card glass">
-          <div class="feature-icon">⌕</div>
-          <h3>شناسایی دستگاه‌ها</h3>
-          <p>
-            پیدا کردن دستگاه‌های در دسترس در شبکه محلی و نمایش آن‌ها در محیط برنامه.
-          </p>
-        </article>
-
-        <article class="feature-card glass">
-          <div class="feature-icon">⇄</div>
-          <h3>انتقال فایل</h3>
-          <p>
-            جابه‌جایی فایل میان دستگاه‌های متصل به یک شبکه محلی.
-          </p>
-        </article>
-
-        <article class="feature-card glass">
-          <div class="feature-icon">✓</div>
-          <h3>تأیید انتقال</h3>
-          <p>
-            بررسی درخواست انتقال پیش از شروع عملیات توسط کاربر.
-          </p>
-        </article>
-
-        <article class="feature-card glass">
-          <div class="feature-icon">◷</div>
-          <h3>تاریخچه انتقال</h3>
-          <p>
-            دسترسی به اطلاعات مربوط به انتقال‌های انجام‌شده.
-          </p>
-        </article>
-
-        <article class="feature-card glass">
-          <div class="feature-icon">⌘</div>
-          <h3>رابط کاربری دسکتاپ</h3>
-          <p>
-            محیط گرافیکی برای مدیریت و استفاده ساده‌تر از امکانات برنامه.
-          </p>
-        </article>
-
-        <article class="feature-card glass">
-          <div class="feature-icon">◇</div>
-          <h3>ارتباط شبکه‌ای</h3>
-          <p>
-            استفاده از سازوکارهای شبکه برای ارتباط میان دستگاه‌ها.
-          </p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- SHOWCASE -->
-    <section class="showcase" id="showcase">
-      <div class="container showcase-content">
-
-        <div>
-          <div class="eyebrow">تجربه کاربری</div>
-
-          <h2>
-            یک محیط ساده،
-            <br>
-            برای یک کار مشخص.
-          </h2>
-
-          <p>
-            RZT Portal با هدف ساده‌سازی انتقال فایل طراحی شده است.
-            تلاش شده بخش‌های مختلف برنامه در یک محیط منظم قرار بگیرند
-            تا دسترسی به قابلیت‌ها آسان‌تر باشد.
-          </p>
-        </div>
-
-        <div class="showcase-art">
-          <span>🥔</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- DOWNLOAD -->
-    <section class="container section" id="download">
-
-      <div class="section-heading">
-        <div class="eyebrow">دریافت برنامه</div>
-        <h2>RZT Portal را تجربه کن</h2>
-        <p>
-          نسخه آزمایشی 0.4 برای بررسی و دریافت بازخورد در نظر گرفته شده است.
-        </p>
-      </div>
-
-      <div class="download-card glass">
-
-        <div>
-          <div class="eyebrow">
-            <span class="badge">V0.4 BETA</span>
-            نسخه آزمایشی ویندوز
-          </div>
-
-          <h2>RZT Portal 0.4</h2>
-
-          <p>
-            این نسخه برای آزمایش، شناسایی ایرادها و دریافت بازخورد منتشر شده است.
-            نسخه پایدار پس از تکمیل بررسی‌ها و رفع مشکلات احتمالی عرضه خواهد شد.
-          </p>
-
-          <div class="facts">
-            <span>WINDOWS</span>
-            <span>PYTHON 3.12</span>
-            <span>V0.4 BETA</span>
-          </div>
-
-          <span class="download-disabled">
-            ↓ فایل انتشار هنوز به سایت متصل نشده است
-          </span>
-        </div>
-
-        <div class="download-art">🥔</div>
-
-      </div>
-
-      <div class="notice glass">
-        <strong>توجه:</strong>
-        فایل دانلود نسخه 0.4 هنوز به این صفحه متصل نشده است.
-        پس از انتشار بسته رسمی، لینک واقعی دانلود در این قسمت قرار می‌گیرد.
-      </div>
-
-    </section>
-
-    <!-- INSTALLATION GUIDE -->
-    <section class="container section" id="guide">
-
-      <div class="section-heading">
-        <div class="eyebrow">راهنمای نصب</div>
-        <h2>از دانلود تا اجرای برنامه</h2>
-        <p>
-          مراحل راه‌اندازی نسخه فعلی RZT Portal.
-        </p>
-      </div>
-
-      <div class="steps-grid">
-
-        <article class="step-card glass">
-          <span class="step-number">01</span>
-          <div>
-            <h3>دانلود فایل ZIP</h3>
-            <p>
-              بسته فشرده RZT Portal را دریافت و در محل دلخواه ذخیره کن.
-            </p>
-          </div>
-        </article>
-
-        <article class="step-card glass">
-          <span class="step-number">02</span>
-          <div>
-            <h3>استخراج فایل‌ها</h3>
-            <p>
-              روی فایل ZIP راست‌کلیک کن و گزینه Extract All را انتخاب کن.
-              برنامه را مستقیماً از داخل فایل فشرده اجرا نکن.
-            </p>
-          </div>
-        </article>
-
-        <article class="step-card glass">
-          <span class="step-number">03</span>
-          <div>
-            <h3>اجرای Setup</h3>
-            <p>
-              فایل Setup را اجرا کن تا محیط برنامه آماده شود و کتابخانه‌های
-              موردنیاز دریافت شوند.
-            </p>
-          </div>
-        </article>
-
-        <article class="step-card glass">
-          <span class="step-number">04</span>
-          <div>
-            <h3>اجرای Run</h3>
-            <p>
-              پس از پایان Setup، فایل Run را اجرا کن تا برنامه باز شود.
-            </p>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="notice glass">
-        <strong>نکته:</strong>
-        پیش از انتشار عمومی، نام و عملکرد فایل‌های Setup و Run را با بسته نهایی
-        تطبیق بده.
-      </div>
-
-    </section>
-
-    <!-- TECHNOLOGY -->
-    <section class="container section" id="technology">
-
-      <div class="section-heading">
-        <div class="eyebrow">فناوری‌های پروژه</div>
-        <h2>RZT Portal چطور ساخته شده؟</h2>
-        <p>
-          ابزارها و فناوری‌های استفاده‌شده در بخش‌های مختلف پروژه.
-        </p>
-      </div>
-
-      <p class="tech-intro">
-        هسته برنامه با Python توسعه داده شده و رابط دسکتاپ آن با PySide6 ساخته شده است.
-        ارتباط دستگاه‌ها و انتقال داده از سازوکارهای شبکه استفاده می‌کند.
+      <p>
+        با RZT Portal فایل‌های خودت رو بین دستگاه‌های متصل به یک شبکه محلی
+        منتقل کن؛ ساده، سریع و بدون نیاز به سرویس‌های ابری.
       </p>
 
-      <div class="tech-grid">
-
-        <div class="tech-card glass">
-          <strong>Python 3.12</strong>
-          <small>زبان اصلی توسعه منطق و هسته برنامه</small>
-        </div>
-
-        <div class="tech-card glass">
-          <strong>PySide6 / Qt</strong>
-          <small>ساخت رابط کاربری گرافیکی دسکتاپ</small>
-        </div>
-
-        <div class="tech-card glass">
-          <strong>SQLite</strong>
-          <small>ذخیره‌سازی محلی داده‌ها</small>
-        </div>
-
-        <div class="tech-card glass">
-          <strong>TCP</strong>
-          <small>ارتباط و جابه‌جایی داده میان دستگاه‌ها</small>
-        </div>
-
-        <div class="tech-card glass">
-          <strong>UDP Broadcast</strong>
-          <small>کمک به شناسایی دستگاه‌ها در شبکه محلی</small>
-        </div>
-
-        <div class="tech-card glass">
-          <strong>TLS</strong>
-          <small>رمزنگاری ارتباط شبکه</small>
-        </div>
-
-        <div class="tech-card glass">
-          <strong>SHA-256</strong>
-          <small>محاسبه هش برای بررسی صحت داده‌ها</small>
-        </div>
-
-        <div class="tech-card glass">
-          <strong>PyInstaller</strong>
-          <small>بسته‌بندی برنامه پایتون</small>
-        </div>
-
-        <div class="tech-card glass">
-          <strong>HTML / CSS / JavaScript</strong>
-          <small>ساخت وب‌سایت معرفی RZT Portal</small>
-        </div>
-
+      <div class="hero-buttons">
+        <a href="#download" class="btn btn-primary">مشاهده نسخه‌ها ↓</a>
+        <a href="#features" class="btn btn-secondary">آشنایی با امکانات</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FAQ -->
-    <section class="container section" id="faq">
+  <section class="preview-section" id="preview">
+    <div class="container">
+      <div class="preview-frame glass">
+        <img
+          src="assets/app-preview.webp"
+          alt="تصویر واقعی محیط برنامه RZT Portal"
+          loading="lazy"
+        >
+      </div>
+      <p class="preview-caption">نمای واقعی محیط برنامه RZT Portal</p>
+    </div>
+  </section>
+
+  <section class="content-section" id="features">
+    <div class="container">
 
       <div class="section-heading">
-        <div class="eyebrow">سؤالات متداول</div>
-        <h2>سؤالاتی که ممکن است داشته باشی</h2>
+        <h2>چرا RZT Portal؟</h2>
+        <p>ابزارهایی برای انتقال راحت‌تر فایل‌ها در شبکه محلی</p>
+      </div>
+
+      <div class="features">
+
+        <article class="feature glass">
+          <div class="feature-icon">⚡</div>
+          <h3>انتقال سریع</h3>
+          <p>انتقال فایل بین دستگاه‌های موجود در یک شبکه محلی.</p>
+        </article>
+
+        <article class="feature glass">
+          <div class="feature-icon">🔒</div>
+          <h3>کنترل انتقال</h3>
+          <p>امکان بررسی و مدیریت فرآیند دریافت و ارسال فایل.</p>
+        </article>
+
+        <article class="feature glass">
+          <div class="feature-icon">📡</div>
+          <h3>شناسایی شبکه</h3>
+          <p>کمک به پیدا کردن دستگاه‌های در دسترس در شبکه محلی.</p>
+        </article>
+
+        <article class="feature glass">
+          <div class="feature-icon">📁</div>
+          <h3>مدیریت فایل‌ها</h3>
+          <p>انتخاب فایل‌ها و مدیریت مسیر ذخیره‌سازی آن‌ها.</p>
+        </article>
+
+        <article class="feature glass">
+          <div class="feature-icon">🖥️</div>
+          <h3>رابط کاربری ساده</h3>
+          <p>محیطی مرتب و قابل استفاده برای کاربران مختلف.</p>
+        </article>
+
+        <article class="feature glass">
+          <div class="feature-icon">🔧</div>
+          <h3>توسعه مستمر</h3>
+          <p>قابلیت‌ها و بهبودهای جدید در نسخه‌های آینده.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="download">
+    <div class="container">
+
+      <div class="download-area glass">
+
+        <div class="download-title">
+          <h2>دریافت RZT Portal</h2>
+          <p>نسخه موردنظرت رو انتخاب کن؛ انتشار نسخه‌ها به‌زودی آغاز می‌شه.</p>
+        </div>
+
+        <div class="platforms">
+
+          <div class="platform">
+            <div class="platform-icon">🪟</div>
+            <h3>Windows</h3>
+            <span class="coming-soon">به‌زودی</span>
+          </div>
+
+          <div class="platform">
+            <div class="platform-icon">🤖</div>
+            <h3>Android</h3>
+            <span class="coming-soon">به‌زودی</span>
+          </div>
+
+          <div class="platform">
+            <div class="platform-icon">🐧</div>
+            <h3>Linux</h3>
+            <span class="coming-soon">به‌زودی</span>
+          </div>
+
+        </div>
+
+        <p class="download-note">
+          لینک‌های دانلود پس از انتشار رسمی هر نسخه در همین بخش قرار می‌گیرند.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="guide">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>شروع کار با برنامه</h2>
+        <p>پس از انتشار نسخه، مراحل راه‌اندازی به این شکل خواهد بود.</p>
+      </div>
+
+      <div class="steps">
+
+        <article class="step glass">
+          <div class="step-number">۱</div>
+          <h3>دریافت فایل</h3>
+          <p>نسخه متناسب با سیستم‌عامل خودت رو دریافت کن.</p>
+        </article>
+
+        <article class="step glass">
+          <div class="step-number">۲</div>
+          <h3>نصب و راه‌اندازی</h3>
+          <p>مراحل نصب رو انجام بده و برنامه رو اجرا کن.</p>
+        </article>
+
+        <article class="step glass">
+          <div class="step-number">۳</div>
+          <h3>اتصال دستگاه‌ها</h3>
+          <p>دستگاه‌ها رو به یک شبکه متصل کن و انتقال فایل رو شروع کن.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="faq">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>سؤالات متداول</h2>
+        <p>چند پاسخ کوتاه درباره RZT Portal</p>
       </div>
 
       <div class="faq-list">
 
-        <details class="faq-item glass">
-          <summary>RZT Portal چه کاری انجام می‌دهد؟</summary>
-          <p>
-            این برنامه برای انتقال فایل میان دستگاه‌هایی طراحی شده که
-            در یک شبکه محلی قرار دارند.
-          </p>
+        <details>
+          <summary>RZT Portal برای چه کاری ساخته شده؟</summary>
+          <p>برای انتقال فایل بین دستگاه‌هایی که در یک شبکه محلی قرار دارند.</p>
         </details>
 
-        <details class="faq-item glass">
-          <summary>نسخه 0.4 نسخه نهایی است؟</summary>
-          <p>
-            خیر؛ نسخه 0.4 یک نسخه بتا است و نسخه پایدار پس از تکمیل آزمایش‌ها منتشر می‌شود.
-          </p>
+        <details>
+          <summary>آیا برای انتقال فایل اینترنت لازم است؟</summary>
+          <p>هدف پروژه انتقال فایل در شبکه محلی است؛ جزئیات شرایط اتصال در راهنمای نسخه منتشرشده اعلام می‌شود.</p>
         </details>
 
-        <details class="faq-item glass">
-          <summary>برای انتقال فایل اینترنت لازم است؟</summary>
-          <p>
-            هدف برنامه انتقال در شبکه محلی است؛ شرایط اتصال به تنظیمات شبکه
-            و نحوه ارتباط دستگاه‌ها بستگی دارد.
-          </p>
+        <details>
+          <summary>نسخه اندروید و لینوکس چه زمانی منتشر می‌شوند؟</summary>
+          <p>این نسخه‌ها در برنامه توسعه قرار دارند و زمان انتشار آن‌ها بعداً اعلام خواهد شد.</p>
         </details>
 
-        <details class="faq-item glass">
-          <summary>وب‌سایت با چه فناوری‌هایی ساخته شده است؟</summary>
-          <p>
-            این وب‌سایت با HTML، CSS و JavaScript ساخته شده و در یک فایل مستقل قرار دارد.
-          </p>
+        <details>
+          <summary>از کجا می‌توانم اخبار پروژه را دنبال کنم؟</summary>
+          <p>از طریق مخزن رسمی پروژه در GitHub می‌توانی تغییرات و انتشار نسخه‌ها را دنبال کنی.</p>
         </details>
 
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- TEAM -->
-    <section class="container section" id="team">
+  <section class="content-section" id="about">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>توسعه‌دهندگان</h2>
+        <p>پشت این پروژه یک تیم کوچک با ایده‌های بزرگ قرار دارد.</p>
+      </div>
 
       <div class="team-card glass">
-
         <div>
-          <div class="eyebrow">پشت این پروژه</div>
-
-          <h2>تیم توسعه RZT Portal</h2>
-
-          <p>
-            یک پروژه مستقل با همکاری انسان و ابزارهای هوش مصنوعی.
-          </p>
-
-          <div class="team-members">
-
-            <span class="member member-link">
-              <span>Abolfazl Roozi Talab</span>
-
-              <a
-                class="profile-github"
-                href="https://github.com/abolfazl454433-source"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="رفتن به حساب گیت‌هاب ابوالفضل روزی طلب"
-                title="GitHub Profile"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.28-2.6 5.23-5.08 5.5.4.35.75 1.03.75 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/>
-                </svg>
-              </a>
-            </span>
-
-            <span class="member">Claude</span>
-            <span class="member">ChatGPT</span>
-
-          </div>
-
-          <div class="motto">
-            «بودجه در حد یک چایی و انتظارات در حد ناسا» ☕
-          </div>
+          <h3>Abolfazl Roozi Talab</h3>
+          <p>Founder & Developer — RZT</p>
+          <p>با همکاری ابزارهای هوش مصنوعی</p>
         </div>
 
-        <div class="team-potato">🥔</div>
-
+        <a class="team-link"
+           href="https://github.com/abolfazl454433-source"
+           target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.63.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          GitHub
+        </a>
       </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-content">
-
-      <span class="footer-brand">🥔 RZT Portal</span>
-
-      <span>نسخه معرفی RZT Portal V0.4 BETA</span>
-
-      <span>© 2026 RZT</span>
 
     </div>
-  </footer>
+  </section>
 
-  <script>
-    /* THEME */
+</main>
 
-    const root = document.documentElement;
-    const themeButton = document.getElementById("themeButton");
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
+<footer>
+  <div class="container">
+    <strong>RZT Portal</strong>
+    <p>ساخته‌شده با بودجه در حد یک چایی و انتظارات در حد ناسا ☕</p>
+    <p style="margin-top:8px">© 2026 RZT. All rights reserved.</p>
+  </div>
+</footer>
 
-    function updateTheme(theme) {
-      root.dataset.theme = theme;
+<script>
+  const themeBtn = document.getElementById("themeBtn");
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
 
-      const isLight = theme === "light";
+  themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    themeBtn.textContent =
+      document.body.classList.contains("light") ? "☾" : "☀";
+  });
 
-      themeButton.textContent = isLight ? "🌙" : "☀️";
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
 
-      themeButton.setAttribute(
-        "aria-label",
-        isLight ? "فعال کردن حالت تاریک" : "فعال کردن حالت روشن"
-      );
-
-      themeMeta.content = isLight ? "#f1f6fd" : "#091426";
-    }
-
-    themeButton.addEventListener("click", () => {
-      const nextTheme =
-        root.dataset.theme === "dark" ? "light" : "dark";
-
-      updateTheme(nextTheme);
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
     });
-
-    updateTheme(root.dataset.theme || "dark");
-
-
-    /* MOBILE MENU */
-
-    const menuButton = document.getElementById("menuButton");
-    const navigation = document.getElementById("navigation");
-
-    function openMenu() {
-      navigation.classList.add("open");
-      menuButton.setAttribute("aria-expanded", "true");
-      menuButton.setAttribute("aria-label", "بستن منو");
-      menuButton.textContent = "✕";
-    }
-
-    function closeMenu() {
-      navigation.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "باز کردن منو");
-      menuButton.textContent = "☰";
-    }
-
-    menuButton.addEventListener("click", () => {
-      const isOpen = navigation.classList.contains("open");
-
-      if (isOpen) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    navigation.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("click", event => {
-      if (
-        !navigation.contains(event.target) &&
-        !menuButton.contains(event.target)
-      ) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 720) {
-        closeMenu();
-      }
-    });
-
-
-    /* LANGUAGE */
-
-    const languageButton = document.getElementById("languageButton");
-
-    languageButton.addEventListener("click", () => {
-      alert("نسخه انگلیسی هنوز آماده نشده است.");
-    });
-
-  </script>
+  });
+</script>
 
 </body>
 </html>

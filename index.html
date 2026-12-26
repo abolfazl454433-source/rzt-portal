@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090c14">
+<meta name="theme-color" content="#0b1220">
 <meta name="description" content="RZT Portal؛ آزادانه انتقال بده، خصوصی بمان. انتقال فایل در شبکه محلی، بدون فضای ابری.">
 <title>RZT Portal | آزادانه انتقال بده، خصوصی بمان.</title>
 <style>
@@ -38,6 +38,101 @@ html[lang="en"] body{font-family:"Segoe UI",Arial,sans-serif}html[lang="en"] .he
 @media(max-width:560px){.container{width:calc(100% - 30px)}.header-inner{width:calc(100% - 24px)}.brand{font-size:16px;gap:8px}.brand-icon{width:35px;height:35px}.actions{gap:5px}.icon-btn{width:35px;height:35px}.hero{padding-block:40px 45px;gap:24px}.hero h1{font-size:clamp(34px,9vw,44px);line-height:1.55}.lead{font-size:11px}.hero-buttons{display:grid;grid-template-columns:1fr}.hero-buttons .btn{width:100%}.hero-meta{justify-content:center}.preview{padding:8px;border-radius:15px}.window-bar{height:28px;font-size:8px}.preview-caption{font-size:9px}.quick-grid{gap:8px}.quick-card{padding:11px;gap:8px}.quick-icon{width:32px;height:32px;font-size:15px}.quick-card b{font-size:9px}.quick-card small{font-size:8px}.section{padding-top:75px}.section-heading{margin-bottom:24px}.section-heading h2{font-size:25px}.section-heading p{font-size:10px}.feature-grid,.steps,.tech-grid{grid-template-columns:1fr}.feature{min-height:auto;padding:19px}.download-box{padding:22px 14px}.download-heading h2{font-size:23px}.download-heading p{font-size:10px}.platform-grid{grid-template-columns:1fr;gap:10px}.platform{min-height:150px}.step{padding:16px}.team-box{grid-template-columns:1fr;padding:20px}.team-potato{display:none}.team-box h2{font-size:21px}.footer-inner{flex-direction:column;align-items:flex-start}.footer{margin-top:60px}}
 @media(max-width:370px){.brand{font-size:14px}.actions{gap:3px}.icon-btn{width:32px;height:33px}.hero h1{font-size:32px}.quick-card{align-items:flex-start;flex-direction:column}.preview-caption{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* RZT visual refresh — brand-preserving navy, electric blue and muted violet */
+:root{
+ --bg:#0b1220;--bg2:#101a2b;--surface:#142238;--surface2:#192b43;--surface3:#203550;
+ --text:#f4f7ff;--muted:#b8c5d9;--line:#30445f;--blue:#4f8cff;--blue2:#83adff;
+ --purple:#8978f5;--green:#57d6a4;--yellow:#e8bd70;--shadow:0 18px 48px rgba(0,0,0,.28)
+}
+[data-theme="light"]{
+ --bg:#f3f6fc;--bg2:#eaf0fa;--surface:#fff;--surface2:#f5f8fe;--surface3:#eaf0fa;
+ --text:#17243a;--muted:#52647e;--line:#d5dfed;--blue:#2868d9;--blue2:#397cff;
+ --purple:#705bd0;--green:#087d58;--yellow:#936300;--shadow:0 14px 36px rgba(32,57,92,.09)
+}
+body{
+ background:
+ radial-gradient(ellipse at 88% 0%,rgba(137,120,245,.13),transparent 34%),
+ radial-gradient(ellipse at 5% 22%,rgba(79,140,255,.13),transparent 36%),var(--bg)
+}
+.header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.surface,.quick-card,.platform,.step,.feature,.tech-item,.faq-item,.team-box,.download-box{
+ transition:transform .28s ease,border-color .28s ease,background-color .28s ease,box-shadow .28s ease
+}
+.surface:hover,.quick-card:hover,.feature:hover,.tech-item:hover,.platform:hover{
+ transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 48%,var(--line));
+ box-shadow:0 18px 42px rgba(0,0,0,.16)
+}
+.nav a{font-size:12px}
+.icon-btn{transition:transform .22s ease,border-color .22s ease,background-color .22s ease,color .22s ease}
+.icon-btn:hover{transform:translateY(-2px);background:var(--surface2)}
+.github-mark{width:18px;height:18px;display:block;flex:none}
+.github-icon-btn .github-mark{width:19px;height:19px}
+.github-link{gap:9px;font-size:11px}
+.github-link .github-mark{width:17px;height:17px}
+.github-link:hover{border-color:var(--blue);background:var(--surface3);transform:translateY(-2px)}
+.btn,.github-link{transition:transform .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease}
+.btn:hover{box-shadow:0 9px 22px rgba(79,140,255,.18)}
+.hero h1 .gradient{background-image:linear-gradient(100deg,var(--blue2),var(--purple))}
+.preview{border-color:var(--line);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.preview-image img{height:auto;aspect-ratio:969/749;object-fit:contain}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.hero-copy{animation:riseIn .7s ease both}
+.hero-visual{animation:riseIn .85s .08s ease both}
+.eyebrow .dot{animation:softPulse 2.2s ease-in-out infinite}
+.quick-card:nth-child(2),.feature:nth-child(2),.step:nth-child(2){transition-delay:.035s}
+.quick-card:nth-child(3),.feature:nth-child(3),.step:nth-child(3){transition-delay:.07s}
+.quick-card:nth-child(4),.feature:nth-child(4),.step:nth-child(4){transition-delay:.1s}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 4px rgba(87,214,164,.1)}50%{box-shadow:0 0 0 7px rgba(87,214,164,.04)}}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline-color:var(--blue2)!important}
+@media(max-width:820px){
+ .header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .nav{background:var(--surface);box-shadow:0 18px 42px rgba(0,0,0,.24)}
+ .nav a{font-size:13px;padding:12px}
+ .hero{padding-block:52px}
+ .lead{font-size:13px;line-height:2.15}
+}
+@media(max-width:560px){
+ .container{width:calc(100% - 32px)}
+ .header-inner{width:calc(100% - 26px)}
+ body{line-height:1.85}
+ .brand{font-size:16px}
+ .hero{padding-block:38px 42px}
+ .hero h1{font-size:clamp(34px,9vw,43px);line-height:1.45;letter-spacing:-.7px}
+ .lead{font-size:12px;line-height:2.15;color:var(--muted)}
+ .eyebrow{font-size:10px}
+ .hero-buttons .btn{min-height:48px;font-size:12px}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick-card{min-width:0;padding:12px;flex-direction:row;align-items:center}
+ .quick-card b{font-size:10px;line-height:1.7}
+ .quick-card small{font-size:9px;line-height:1.7}
+ .quick-icon{width:34px;height:34px}
+ .section{padding-top:68px}
+ .section-heading h2{font-size:26px;line-height:1.55}
+ .section-heading p{font-size:12px;line-height:2}
+ .feature p,.step p,.platform p,.faq-item p{font-size:12px;line-height:2}
+ .feature h3,.step h3,.platform h3{font-size:14px}
+ .preview{padding:8px}
+ .preview-caption{font-size:10px;flex-wrap:wrap}
+ .download-heading p{font-size:12px;line-height:2}
+ .platform{min-height:130px}
+ .github-link{font-size:11px}
+ .footer-inner{gap:8px;font-size:11px}
+}
+@media(max-width:370px){
+ .actions{gap:4px}.icon-btn{width:33px;height:34px}
+ .quick-card{padding:10px;gap:7px}
+ .quick-card b{font-size:9px}.quick-card small{font-size:8px}
+ .brand{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal,.hero-copy,.hero-visual{opacity:1!important;transform:none!important}
+ .eyebrow .dot{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -46,7 +141,7 @@ html[lang="en"] body{font-family:"Segoe UI",Arial,sans-serif}html[lang="en"] .he
 <nav class="nav" id="nav" aria-label="Main navigation">
 <a href="#features" data-fa="امکانات" data-en="Features">امکانات</a><a href="#download" data-fa="دانلود" data-en="Download">دانلود</a><a href="#guide" data-fa="راهنمای نصب" data-en="Installation">راهنمای نصب</a><a href="#security" data-fa="امنیت" data-en="Security">امنیت</a><a href="#technology" data-fa="فناوری‌ها" data-en="Technology">فناوری‌ها</a><a href="#faq" data-fa="سؤالات" data-en="FAQ">سؤالات</a><a href="#team" data-fa="تیم" data-en="Team">تیم</a>
 </nav>
-<div class="actions"><button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">☀</button><button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="icon-btn" href="https://github.com/abolfazl454433-source/rzt-portal" target="_blank" rel="noopener noreferrer" aria-label="GitHub">⌘</a><button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div>
+<div class="actions"><button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">☀</button><button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="icon-btn github-icon-btn" href="https://github.com/abolfazl454433-source/rzt-portal" target="_blank" rel="noopener noreferrer" aria-label="RZT Portal on GitHub" title="RZT Portal on GitHub"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.13 3.13 1.51.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="hero container" id="home">
@@ -63,7 +158,7 @@ html[lang="en"] body{font-family:"Segoe UI",Arial,sans-serif}html[lang="en"] .he
 <article class="quick-card surface"><span class="quick-icon">⌁</span><div><b data-fa="شبکه محلی" data-en="Local network">شبکه محلی</b><small data-fa="ارتباط مستقیم دستگاه‌ها" data-en="Direct device connection">ارتباط مستقیم دستگاه‌ها</small></div></article>
 <article class="quick-card surface"><span class="quick-icon">↔</span><div><b data-fa="ارسال و دریافت" data-en="Send and receive">ارسال و دریافت</b><small data-fa="مدیریت انتقال فایل" data-en="File transfer management">مدیریت انتقال فایل</small></div></article>
 <article class="quick-card surface"><span class="quick-icon">◈</span><div><b data-fa="تأیید درخواست" data-en="Request approval">تأیید درخواست</b><small data-fa="کنترل پیش از دریافت" data-en="Control before receiving">کنترل پیش از دریافت</small></div></article>
-<article class="quick-card surface"><span class="quick-icon">⌘</span><div><b data-fa="بدون فضای ابری" data-en="No cloud storage">بدون فضای ابری</b><small data-fa="تمرکز بر ارتباط محلی" data-en="Local connection focused">تمرکز بر ارتباط محلی</small></div></article>
+<article class="quick-card surface"><span class="quick-icon">◉</span><div><b data-fa="بدون فضای ابری" data-en="No cloud storage">بدون فضای ابری</b><small data-fa="تمرکز بر ارتباط محلی" data-en="Local connection focused">تمرکز بر ارتباط محلی</small></div></article>
 </section>
 <section class="container section reveal" id="features"><div class="section-heading"><div class="eyebrow" data-fa="امکانات اصلی" data-en="CORE FEATURES">امکانات اصلی</div><h2 data-fa="انتقال فایل، بدون دردسر اضافه" data-en="File transfers, without the hassle">انتقال فایل، بدون دردسر اضافه</h2><p data-fa="ابزارهایی برای یک تجربه انتقال ساده و قابل‌کنترل." data-en="Tools for a simple and controllable transfer experience.">ابزارهایی برای یک تجربه انتقال ساده و قابل‌کنترل.</p></div>
 <div class="feature-grid">
@@ -103,7 +198,7 @@ html[lang="en"] body{font-family:"Segoe UI",Arial,sans-serif}html[lang="en"] .he
 <details class="surface"><summary data-fa="برای انتقال فایل اینترنت لازم است؟" data-en="Is internet required for file transfers?">برای انتقال فایل اینترنت لازم است؟</summary><p data-fa="هدف برنامه انتقال در شبکه محلی است؛ اما وضعیت اتصال به تنظیمات شبکه و نحوه اتصال دستگاه‌ها بستگی دارد." data-en="The application is designed for local network transfers. Connectivity depends on your network configuration.">هدف برنامه انتقال در شبکه محلی است؛ اما وضعیت اتصال به تنظیمات شبکه و نحوه اتصال دستگاه‌ها بستگی دارد.</p></details>
 <details class="surface"><summary data-fa="برنامه روی چه سیستم‌عامل‌هایی منتشر شده است؟" data-en="Which operating systems are supported?">برنامه روی چه سیستم‌عامل‌هایی منتشر شده است؟</summary><p data-fa="در حال حاضر نسخه آزمایشی ویندوز منتشر شده است. نسخه‌های اندروید و لینوکس هنوز آماده انتشار نیستند." data-en="The Windows beta is currently available. Android and Linux versions are not ready yet.">در حال حاضر نسخه آزمایشی ویندوز منتشر شده است. نسخه‌های اندروید و لینوکس هنوز آماده انتشار نیستند.</p></details>
 </div></section>
-<section class="container section reveal" id="team"><div class="team-box surface"><div><div class="eyebrow" data-fa="پشت این پروژه" data-en="THE PEOPLE BEHIND IT">پشت این پروژه</div><h2 data-fa="تیم توسعه RZT Portal" data-en="The RZT Portal team">تیم توسعه RZT Portal</h2><p data-fa="یک پروژه مستقل با همکاری انسان و ابزارهای هوش مصنوعی." data-en="An independent project built through human and AI collaboration.">یک پروژه مستقل با همکاری انسان و ابزارهای هوش مصنوعی.</p><div class="members"><span class="member">Abolfazl Roozi Talab</span><span class="member">Claude</span><span class="member">ChatGPT</span></div><a class="github-link" href="https://github.com/abolfazl454433-source" target="_blank" rel="noopener noreferrer" data-fa="⌘ مشاهده GitHub توسعه‌دهنده" data-en="⌘ Developer GitHub">⌘ مشاهده GitHub توسعه‌دهنده</a><div class="team-motto" data-fa="«بودجه در حد یک چایی و انتظارات در حد ناسا» ☕" data-en="“A tea-sized budget, NASA-sized expectations.” ☕">«بودجه در حد یک چایی و انتظارات در حد ناسا» ☕</div></div><div class="team-potato">🥔</div></div></section>
+<section class="container section reveal" id="team"><div class="team-box surface"><div><div class="eyebrow" data-fa="پشت این پروژه" data-en="THE PEOPLE BEHIND IT">پشت این پروژه</div><h2 data-fa="تیم توسعه RZT Portal" data-en="The RZT Portal team">تیم توسعه RZT Portal</h2><p data-fa="یک پروژه مستقل با همکاری انسان و ابزارهای هوش مصنوعی." data-en="An independent project built through human and AI collaboration.">یک پروژه مستقل با همکاری انسان و ابزارهای هوش مصنوعی.</p><div class="members"><span class="member">Abolfazl Roozi Talab</span><span class="member">Claude</span><span class="member">ChatGPT</span></div><a class="github-link" href="https://github.com/abolfazl454433-source" target="_blank" rel="noopener noreferrer" aria-label="Developer GitHub"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.13 3.13 1.51.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span data-fa="مشاهده GitHub توسعه‌دهنده" data-en="Developer GitHub">مشاهده GitHub توسعه‌دهنده</span></a><div class="team-motto" data-fa="«بودجه در حد یک چایی و انتظارات در حد ناسا» ☕" data-en="“A tea-sized budget, NASA-sized expectations.” ☕">«بودجه در حد یک چایی و انتظارات در حد ناسا» ☕</div></div><div class="team-potato">🥔</div></div></section>
 </main>
 <footer class="footer"><div class="container footer-inner"><span class="footer-brand">🥔 RZT Portal</span><span data-fa="وب‌سایت رسمی RZT Portal · نسخه 0.3 بتا" data-en="Official RZT Portal website · Version 0.3 Beta">وب‌سایت رسمی RZT Portal · نسخه 0.3 بتا</span><span>© 2026 RZT</span></div></footer>
 <script>
@@ -130,7 +225,7 @@ html[lang="en"] body{font-family:"Segoe UI",Arial,sans-serif}html[lang="en"] .he
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     themeBtn.textContent = next === 'dark' ? '☀' : '☾';
-    document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#090c14' : '#f1f3f8';
+    document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#0b1220' : '#f3f6fc';
   });
 
   function setLanguage(language) {
